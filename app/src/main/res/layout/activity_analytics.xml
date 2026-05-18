@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background"
+        app:elevation="0dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/bg_logo_small"
+                android:padding="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/app_name"
+                android:textColor="@color/primary"
+                android:textSize="18sp" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="16dp"
+                android:src="@drawable/ic_settings"
+                app:tint="@color/text_hint" />
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/financial_analytics"
+                android:textColor="@color/text_primary"
+                android:textSize="26sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/analytics_desc"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <!-- Time Tabs -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/cat_transport_bg"
+                android:padding="4dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tab_monthly"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@color/surface"
+                    android:gravity="center"
+                    android:text="@string/monthly"
+                    android:textColor="@color/primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground" />
+                <TextView
+                    android:id="@+id/tab_weekly"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/weekly"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground" />
+                <TextView
+                    android:id="@+id/tab_daily"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/daily"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground" />
+            </LinearLayout>
+
+            <!-- Income vs Expense Chart -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-black"
+                                android:text="@string/income_vs_expense"
+                                android:textColor="@color/text_primary"
+                                android:textSize="18sp" />
+                            <TextView
+                                android:id="@+id/tv_analytics_totals"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Income: Rs. 0 | Expense: Rs. 0"
+                                android:textColor="@color/text_hint"
+                                android:textSize="10sp"
+                                android:letterSpacing="0.05" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:orientation="horizontal">
+                            <View
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:layout_gravity="center_vertical"
+                                android:background="@color/primary" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="Income"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="11sp" />
+                            <View
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:layout_gravity="center_vertical"
+                                android:layout_marginStart="16dp"
+                                android:background="#E2E8F0" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="Expense"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+
+                    <com.github.mikephil.charting.charts.BarChart
+                        android:id="@+id/bar_chart"
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:layout_marginTop="32dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Spending Mix Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:text="@string/spending_mix"
+                        android:textColor="@color/text_primary"
+                        android:textSize="18sp" />
+
+                    <com.github.mikephil.charting.charts.PieChart
+                        android:id="@+id/pie_chart"
+                        android:layout_width="250dp"
+                        android:layout_height="250dp"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="24dp" />
+
+                    <LinearLayout
+                        android:id="@+id/container_category_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:orientation="vertical">
+                        <!-- Dynamic categories will be injected here if needed, or we use existing ones -->
+                        <RelativeLayout android:id="@+id/row_pie_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:visibility="gone">
+                            <View android:id="@+id/dot1" android:layout_width="8dp" android:layout_height="8dp" android:layout_centerVertical="true" android:background="@color/cat_shopping" />
+                            <TextView android:id="@+id/tv_cat_name_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toEndOf="@id/dot1" android:layout_marginStart="12dp" android:text="Housing" android:textSize="13sp" android:textColor="@color/text_primary" />
+                            <TextView android:id="@+id/tv_cat_percent_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="0%" android:textSize="13sp" android:textColor="@color/text_primary" />
+                        </RelativeLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/smart_insights"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp" />
+
+            <!-- Insight 1 -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_insight_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#ECFDF5">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_analytics" android:background="#D1FAE5" android:padding="10dp" app:tint="#10B981" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical">
+                        <TextView android:id="@+id/tv_insight_1_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/spending_optimization" android:textColor="#065F46" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_insight_1_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/spending_opt_desc" android:textColor="#047857" android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Insight 2 -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_insight_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#EFF6FF">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_notifications" android:background="#DBEAFE" android:padding="10dp" app:tint="#2563EB" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical">
+                        <TextView android:id="@+id/tv_insight_2_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/budget_alert" android:textColor="#1E40AF" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_insight_2_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/budget_alert_desc" android:textColor="#1D4ED8" android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Insight 3 -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_insight_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FEF2F2">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_analytics" android:background="#FEE2E2" android:padding="10dp" app:tint="#EF4444" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical">
+                        <TextView android:id="@+id/tv_insight_3_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_forecast" android:textColor="#991B1B" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_insight_3_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/ai_forecast_desc" android:textColor="#B91C1C" android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Performance Table Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:id="@+id/tv_performance_card_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-black" android:text="@string/monthly_category_performance" android:textColor="@color/text_primary" android:textSize="18sp" android:layout_toStartOf="@+id/btn_history" />
+                        <TextView android:id="@+id/btn_history" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="View Full History →" android:textColor="@color/primary" android:textSize="12sp" android:textStyle="bold" />
+                    </RelativeLayout>
+
+                    <!-- Table Header -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:background="@color/cat_transport_bg" android:padding="12dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:text="CATEGORY" android:textSize="10sp" android:textColor="@color/text_hint" android:letterSpacing="0.05" />
+                        <TextView android:id="@+id/tv_perf_header_this" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="THIS MONTH" android:gravity="end" android:textSize="10sp" android:textColor="@color/text_hint" android:letterSpacing="0.05" />
+                        <TextView android:id="@+id/tv_perf_header_last" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="LAST MONTH" android:gravity="end" android:textSize="10sp" android:textColor="@color/text_hint" android:letterSpacing="0.05" />
+                    </LinearLayout>
+
+                    <!-- Rows -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:gravity="center_vertical">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_food" android:background="@color/cat_food_bg" android:padding="6dp" app:tint="@color/cat_food"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:layout_marginStart="12dp" android:text="Food &amp; Dining" android:textSize="13sp" android:textColor="@color/text_primary" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_food_this_month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Rs. 0" android:gravity="end" android:textSize="13sp" android:textColor="@color/text_primary" />
+                        <TextView android:id="@+id/tv_food_last_month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Rs. 0" android:gravity="end" android:textSize="13sp" android:textColor="@color/text_hint" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:gravity="center_vertical">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_wallet" android:background="@color/cat_transport_bg" android:padding="6dp" app:tint="@color/cat_transport"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:layout_marginStart="12dp" android:text="Housing &amp; Bills" android:textSize="13sp" android:textColor="@color/text_primary" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_housing_this_month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Rs. 0" android:gravity="end" android:textSize="13sp" android:textColor="@color/text_primary" />
+                        <TextView android:id="@+id/tv_housing_last_month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Rs. 0" android:gravity="end" android:textSize="13sp" android:textColor="@color/text_hint" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:gravity="center_vertical">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_shopping" android:background="@color/cat_shopping_bg" android:padding="6dp" app:tint="@color/cat_shopping"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:layout_marginStart="12dp" android:text="Shopping" android:textSize="13sp" android:textColor="@color/text_primary" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_shopping_this_month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Rs. 0" android:gravity="end" android:textSize="13sp" android:textColor="@color/text_primary" />
+                        <TextView android:id="@+id/tv_shopping_last_month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Rs. 0" android:gravity="end" android:textSize="13sp" android:textColor="@color/text_hint" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

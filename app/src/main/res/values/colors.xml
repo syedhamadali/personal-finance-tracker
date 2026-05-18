@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Colors -->
+    <color name="primary">#008060</color>
+    <color name="primary_dark">#004D40</color>
+    <color name="primary_light">#D1FAE5</color>
+    <color name="accent">#10B981</color>
+
+    <!-- Background & Surface -->
+    <color name="background">#F8FAFC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="card_bg">#FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_hint">#94A3B8</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <!-- Semantic Colors -->
+    <color name="success">#22C55E</color>
+    <color name="error">#EF4444</color>
+    <color name="warning">#F59E0B</color>
+    <color name="income">#22C55E</color>
+    <color name="expense">#EF4444</color>
+
+    <!-- Gradients -->
+    <color name="gradient_start">#008060</color>
+    <color name="gradient_end">#059669</color>
+    
+    <!-- Category Colors -->
+    <color name="cat_food">#6366F1</color>
+    <color name="cat_transport">#3B82F6</color>
+    <color name="cat_shopping">#10B981</color>
+    <color name="cat_bills">#F59E0B</color>
+    <color name="cat_entertainment">#EC4899</color>
+    <color name="cat_salary">#10B981</color>
+    <color name="cat_freelance">#06B6D4</color>
+    <color name="cat_business">#8B5CF6</color>
+    <color name="cat_invests">#10B981</color>
+
+    <color name="cat_food_bg">#EEF2FF</color>
+    <color name="cat_transport_bg">#EFF6FF</color>
+    <color name="cat_shopping_bg">#ECFDF5</color>
+    <color name="cat_bills_bg">#FFFBEB</color>
+    <color name="cat_entertainment_bg">#FDF2F8</color>
+    <color name="cat_salary_bg">#ECFDF5</color>
+    <color name="cat_freelance_bg">#ECFEFF</color>
+    <color name="cat_business_bg">#F5F3FF</color>
+    <color name="cat_invests_bg">#ECFDF5</color>
+
+    <!-- Misc -->
+    <color name="divider">#E2E8F0</color>
+    <color name="overlay_black">#1A000000</color>
+    <color name="white_60">#99FFFFFF</color>
+    <color name="white_80">#CCFFFFFF</color>
+    <color name="black_10">#1A000000</color>
+</resources>

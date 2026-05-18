@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseWise - Personal Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+                <i data-lucide="signal"></i>
+                <i data-lucide="wifi"></i>
+                <i data-lucide="battery"></i>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header>
+            <div class="profile-thumb">
+                <i data-lucide="user"></i>
+            </div>
+            <h1>ExpenseWise</h1>
+            <div class="notification-btn">
+                <i data-lucide="bell"></i>
+            </div>
+        </header>
+
+        <main>
+            <!-- Balance Card -->
+            <section class="balance-card">
+                <div class="balance-content">
+                    <span class="label">Total Balance</span>
+                    <h2 class="amount">$42,850.12</h2>
+                    <div class="growth-badge">
+                        <i data-lucide="trending-up"></i>
+                        <span>+2.4% this month</span>
+                    </div>
+                    <p class="security-tag"><i data-lucide="shield-check"></i> Encrypted & Secure</p>
+                </div>
+            </section>
+
+            <!-- Quick Summary -->
+            <section class="summary-grid">
+                <div class="summary-card income">
+                    <div class="icon-wrap">
+                        <i data-lucide="arrow-down-left"></i>
+                    </div>
+                    <div class="info">
+                        <span>Income</span>
+                        <h3>$12,450</h3>
+                    </div>
+                </div>
+                <div class="summary-card expense">
+                    <div class="icon-wrap">
+                        <i data-lucide="arrow-up-right"></i>
+                    </div>
+                    <div class="info">
+                        <span>Expense</span>
+                        <h3>$4,280</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget Status -->
+            <section class="budget-section">
+                <div class="budget-card">
+                    <div class="progress-container">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle"
+                                stroke-dasharray="75, 100"
+                                d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                        </svg>
+                        <div class="percentage">75%</div>
+                    </div>
+                    <div class="budget-info">
+                        <h4>Budget is Safe</h4>
+                        <p>You have 25% of your budget left for this month.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions -->
+            <section class="transactions-section">
+                <div class="section-header">
+                    <h3>Recent Transactions</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="transaction-list">
+                    <!-- Item 1 -->
+                    <div class="transaction-item">
+                        <div class="icon food">
+                            <i data-lucide="utensils"></i>
+                        </div>
+                        <div class="details">
+                            <span class="title">Restaurant</span>
+                            <span class="date">Today, 02:45 PM</span>
+                        </div>
+                        <span class="value expense">-$45.00</span>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="transaction-item">
+                        <div class="icon salary">
+                            <i data-lucide="briefcase"></i>
+                        </div>
+                        <div class="details">
+                            <span class="title">Monthly Salary</span>
+                            <span class="date">Yesterday, 10:00 AM</span>
+                        </div>
+                        <span class="value income">+$3,200.00</span>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="transaction-item">
+                        <div class="icon shopping">
+                            <i data-lucide="shopping-bag"></i>
+                        </div>
+                        <div class="details">
+                            <span class="title">Amazon Purchase</span>
+                            <span class="date">12 May, 06:12 PM</span>
+                        </div>
+                        <span class="value expense">-$120.50</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button class="fab">
+            <i data-lucide="plus"></i>
+        </button>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active">
+                <i data-lucide="layout-grid"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item">
+                <i data-lucide="pie-chart"></i>
+                <span>Stats</span>
+            </div>
+            <div class="nav-item">
+                <i data-lucide="wallet"></i>
+                <span>Wallet</span>
+            </div>
+            <div class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

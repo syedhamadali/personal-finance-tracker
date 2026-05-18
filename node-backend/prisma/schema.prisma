@@ -1,0 +1,63 @@
+// Prisma schema for ExpenseWise - MySQL
+// Matches existing PHP backend database exactly
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  username     String        @unique @db.VarChar(50)
+  email        String        @unique @db.VarChar(100)
+  password     String        @db.VarChar(255)
+  token        String?       @db.VarChar(255)
+  created_at   DateTime      @default(now())
+  transactions Transaction[]
+  categories   Category[]
+
+  @@map("users")
+}
+
+model Category {
+  id           Int           @id @default(autoincrement())
+  name         String        @db.VarChar(50)
+  type         CategoryType
+  user_id      Int
+  icon         String?       @default("ic_category") @db.VarChar(50)
+  color        String?       @default("#000000") @db.VarChar(20)
+  created_at   DateTime      @default(now())
+  user         User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@map("categories")
+}
+
+model Transaction {
+  id          Int             @id @default(autoincrement())
+  user_id     Int
+  category_id Int
+  amount      Decimal         @db.Decimal(15, 2)
+  type        TransactionType
+  note        String?         @db.Text
+  date        DateTime        @db.Date
+  created_at  DateTime        @default(now())
+  user        User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  category    Category        @relation(fields: [category_id], references: [id], onDelete: Cascade)
+
+  @@map("transactions")
+}
+
+enum CategoryType {
+  income
+  expense
+}
+
+enum TransactionType {
+  income
+  expense
+}

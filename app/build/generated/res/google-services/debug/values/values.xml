@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">1058227590097</string>
+    <string name="google_api_key" translatable="false">AIzaSyBc2nt3g7zg2MkerA2cgHUjn7KP6bVruz8</string>
+    <string name="google_app_id" translatable="false">1:1058227590097:android:e6a05bb0481f3942b946f0</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBc2nt3g7zg2MkerA2cgHUjn7KP6bVruz8</string>
+    <string name="google_storage_bucket" translatable="false">expensewise-tracker-99.firebasestorage.app</string>
+    <string name="project_id" translatable="false">expensewise-tracker-99</string>
+</resources>
